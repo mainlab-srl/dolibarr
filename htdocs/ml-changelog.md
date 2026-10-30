@@ -5,14 +5,14 @@
 ### Changed
 
 - Aggiornamento base Dolibarr da versione 20.0.4 a 22.0.5
-- Portate le personalizzazioni core MainLab alla versione 22.0.5 (base: diff update20 vs 20.0.4, 5 file PHP:
-  accountancy/bookkeeping/listbyaccount.php, comm/propal/card.php, compta/facture/card.php, expedition/list.php,
-  product/ajax/products.php), con i marker `BEGIN/END INJECTED CODE` e `/* **** INJECTED: … */`
+- Portate le personalizzazioni core MainLab alla versione 22.0.5 (base: diff update20 vs 20.0.4, 4 file PHP:
+  accountancy/bookkeeping/listbyaccount.php, comm/propal/card.php, compta/facture/card.php, expedition/list.php),
+  con i marker `BEGIN/END INJECTED CODE`
 - Verifica delle modifiche core documentate in `core_updates.md` contro la 22.0.5 (righe del tree 22.0.5 con patch):
 
 | Voce | Esito | Evidenza (22.0.5) |
 |---|---|---|
-| Limite ricerca prodotti | applicata | `product/ajax/products.php:339` `select_produits_list(0, $htmlname, $type, 100 /* **** INJECTED: limit 100 */, …)`; la 22 ha introdotto `getDolGlobalInt('PRODUIT_LIMIT_SIZE', 1000)`, che limita a 1000 e non a 100 |
+| Limite ricerca prodotti | non più necessaria | `product/ajax/products.php:339` usa `getDolGlobalInt('PRODUIT_LIMIT_SIZE', 1000)`; per il limite a 100 impostare la costante `PRODUIT_LIMIT_SIZE=100` (vale anche per la ricerca fornitori) |
 | MARLT-123 eliminazione sconto globale (`core/class/discount.class.php`) | risolta upstream | `core/class/discount.class.php:454` e `:469` `$sql .= " WHERE type IN (".$this->db->sanitize(…).") AND rowid = …` (parentesi spaiata assente) |
 | Ridenominazione riferimenti spedizioni (`c8d3b3b`) | risolta upstream | `expedition/class/expedition.class.php:992-993` `} elseif (!empty($this->ref)) { $numref = $this->ref;` |
 | Estensione Bookkeeping (`648c813`) | applicata | `accountancy/bookkeeping/listbyaccount.php:162-172` `$object = new MlBookKeeping($db);` e `:1628-1632` `$parameters['index'] = $i;` |
