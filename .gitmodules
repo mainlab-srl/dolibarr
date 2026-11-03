@@ -90,3 +90,7 @@
 	path = htdocs/custom/mlsupplierproductsearch
 	url = https://github.com/mainlab-srl/mlsupplierproductsearch.git
 	branch = master
+[submodule "htdocs/custom/ddtitalia"]
+	path = htdocs/custom/ddtitalia
+	url = https://github.com/mainlab-srl/ddtitalia.git
+	branch = master
