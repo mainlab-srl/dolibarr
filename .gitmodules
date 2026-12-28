@@ -97,4 +97,4 @@
 [submodule "htdocs/custom/reports"]
 	path = htdocs/custom/reports
 	url = https://github.com/mainlab-srl/report_archlight.git
-	branch = develop-22
+	branch = master
