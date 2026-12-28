@@ -1,5 +1,52 @@
 # CHANGELOG FOR ML-DOLIBARR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
+## [ml 4.0.0] - 2026-10-29
+
+### Changed
+
+- Aggiornamento base Dolibarr da versione 20.0.4 a 22.0.5
+- Portate le personalizzazioni core MainLab alla versione 22.0.5 (base: diff update20 vs 20.0.4, 4 file PHP:
+  accountancy/bookkeeping/listbyaccount.php, comm/propal/card.php, compta/facture/card.php, expedition/list.php),
+  con i marker `BEGIN/END INJECTED CODE`
+- Verifica delle modifiche core documentate in `core_updates.md` contro la 22.0.5 (righe del tree 22.0.5 con patch):
+
+| Voce | Esito | Evidenza (22.0.5) |
+|---|---|---|
+| Limite ricerca prodotti | non più necessaria | `product/ajax/products.php:339` usa `getDolGlobalInt('PRODUIT_LIMIT_SIZE', 1000)`; per il limite a 100 impostare la costante `PRODUIT_LIMIT_SIZE=100` (vale anche per la ricerca fornitori) |
+| MARLT-123 eliminazione sconto globale (`core/class/discount.class.php`) | risolta upstream | `core/class/discount.class.php:454` e `:469` `$sql .= " WHERE type IN (".$this->db->sanitize(…).") AND rowid = …` (parentesi spaiata assente) |
+| Ridenominazione riferimenti spedizioni (`c8d3b3b`) | risolta upstream | `expedition/class/expedition.class.php:992-993` `} elseif (!empty($this->ref)) { $numref = $this->ref;` |
+| Estensione Bookkeeping (`648c813`) | applicata | `accountancy/bookkeeping/listbyaccount.php:162-172` `$object = new MlBookKeeping($db);` e `:1628-1632` `$parameters['index'] = $i;` |
+| Hook post importazione (`73fb8a6`): inizializzazione hook manager | risolta upstream | `imports/import.php:50` `$hookmanager->initHooks(array('imports'));` |
+| Hook post importazione (`73fb8a6`): hook `doAfterImport` | non più necessaria | assente in 22.0.5 (in `imports/import.php` solo `ImportInsert`/`AfterImportInsert`, righe 1927-1949 e 2350-2373) e già assente in update19/update20; unico implementatore `mlimportproduct` (`class/actions_mlimportproduct.class.php:410`), il cui corpo non ha effetti (`return 0;`, resto commentato) |
+| Hook e filtri lista spedizioni | applicata | `expedition/list.php:68-88` (ripristino filtri da sessione), `:114-116`, `:255-257`, `:747-751` `executeHooks('printFieldListJoin', …)`, `:1057-1059` |
+| Modifica termini di pagamento su note di credito (`5a50759`) | applicata | `compta/facture/card.php:5382` `if (/* $object->type != Facture::TYPE_CREDIT_NOTE && --INJECTED-- */ $action != 'editconditions' && $usercancreate) {` e `:5388-5399` |
+| Hook card creazione preventivi (`00a731c`) | applicata | `comm/propal/card.php:2548-2560` `executeHooks('addExtraDataToCard', $parameters, $object, $action)` |
+| Carattere `/` nei codici prodotto | risolta upstream | `product/class/product.class.php:929`, `:965`, `:1389` `if (getDolGlobalInt('MAIN_SECURITY_ALLOW_UNSECURED_REF_LABELS')) { $this->ref = trim($this->ref);` (richiede la costante a 1) |
+
+- Modulo fattureelettronicheita aggiornato a 23.0.19
+- Registrato il submodulo mlsupplierproductsearch
+- Inclusi mlcrmaddon LDLD-11 e mlpropaleaddon MARLT-203
+- Branch develop avanzato in fast-forward a upstream 22.0.5 in locale (push su origin ancora da eseguire)
+- Richiede PHP 8.4
+
+## [ml 3.0.0] - 2026-05-27
+
+### Changed
+
+- Aggiornamento base Dolibarr da versione 19.0.4 a 20.0.4
+- Portate le personalizzazioni core MainLab alla versione 20.0.4
+- Submoduli personalizzati mantenuti alle stesse versioni di ml-develop-update19
+- Branch develop resettato a upstream 20.0.4
+
+## [ml 2.0.0] - 2026-05-22
+
+### Changed
+
+- Aggiornamento base Dolibarr da versione 18.0.3 a 19.0.4
+- Portate le personalizzazioni core MainLab alla versione 19.0.4
+- Submoduli personalizzati mantenuti alle stesse versioni di ml-develop
+- Branch develop resettato a upstream 19.0.4
+
 ## [ml 1.6.0] - 2023-11-03
 
 - Aggiornamento submodules

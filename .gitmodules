@@ -12,7 +12,7 @@
 	branch = master
 [submodule "htdocs/custom/mlimportproduct"]
 	path = htdocs/custom/mlimportproduct
-    url=https://github.com/mainlab-srl/mlimportproduct.git
+	url = https://github.com/mainlab-srl/mlimportproduct.git
 	branch = master
 [submodule "htdocs/custom/mltransactionrefs"]
 	path = htdocs/custom/mltransactionrefs
@@ -28,7 +28,7 @@
 	branch = master
 [submodule "htdocs/custom/mlsupplierinvoiceaccounting"]
 	path = htdocs/custom/mlsupplierinvoiceaccounting
-    url=https://github.com/mainlab-srl/mlsupplierinvoiceaccounting.git
+	url = https://github.com/mainlab-srl/mlsupplierinvoiceaccounting.git
 	branch = master
 [submodule "htdocs/custom/mlautosalesrep"]
 	path = htdocs/custom/mlautosalesrep
@@ -81,4 +81,20 @@
 [submodule "htdocs/custom/mlmassstockmovedoc"]
 	path = htdocs/custom/mlmassstockmovedoc
 	url = https://github.com/mainlab-srl/mlmassstockmovedoc.git
+	branch = master
+[submodule "htdocs/custom/mlshippingaddress"]
+	path = htdocs/custom/mlshippingaddress
+	url = https://github.com/mainlab-srl/mlshippingaddress.git
+	branch = master
+[submodule "htdocs/custom/mlsupplierproductsearch"]
+	path = htdocs/custom/mlsupplierproductsearch
+	url = https://github.com/mainlab-srl/mlsupplierproductsearch.git
+	branch = master
+[submodule "htdocs/custom/ddtitalia"]
+	path = htdocs/custom/ddtitalia
+	url = https://github.com/mainlab-srl/ddtitalia.git
+	branch = master
+[submodule "htdocs/custom/reports"]
+	path = htdocs/custom/reports
+	url = https://github.com/mainlab-srl/report_archlight.git
 	branch = master
